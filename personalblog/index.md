@@ -3,10 +3,12 @@
 
 Recent Articles
 --------------
-- Causal Inference
+- [Causal Inference](Causal%20Analysis/Why%20Causal%20Inference.html)
     - [Confounding](Causal%20Analysis/confounding.html)
-    - [Ladder of Causation](personalblog\public\Causal Analysis\ladder causation.html)
-    - [Spurious correlation](personalblog\public\Causal Analysis\Spurious correlation.html)
+    - [Why not to adjust for everything? Paradoxes](Causal%20Analysis/Paradoxes.html)
+    - [Standard DAGS and practical senarios](Causal%20Analysis/std_dags.html)
+    - [Standard datasets for practice](Causal%20Analysis/std_dags.html)
+    
 
 Projects
 --------
