@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Asthma Paradox</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { background-color: lightgreen; color: black; text-align: left; max-width: 900px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+    ul { padding-left: 0; list-style-position: inside; }
+    h1, h2, h3, h4, h5, h6 { background-color: grey; color: white; padding: 12px; }
+    .home-link { display: inline-block; margin: 12px; font-size: 1.5rem; }
+    footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid grey; color: grey; text-align: center; }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  
+<h1><a href="../index.html">Premkumar Vemula</a></h1>
+<h2>Example: Triaging Pneumonia Patients (The Asthma Paradox)</h2>
+<p><strong>What Traditional Machine Learning Does</strong></p>
+<p>A traditional machine learning model was trained on historical hospital data to predict the risk of death ($Y$) for patients presenting with pneumonia ($X$), aiming to help doctors decide who needs hospital admission</p>
+<p>When analyzing the trained ML model's weights, researchers discovered a strong statistical pattern: patients with pneumonia who ALSO had a history of asthma were predicted to be at much LOWER risk of dying than non-asthmatics</p>
+<p><strong>Why did this statistical pattern exist in the data?</strong> Statistically, asthmatics in the historical dataset indeed survived pneumonia at higher rates. However, this was not because asthma protects against pneumonia. In reality, doctors in the training hospital knew asthma was dangerous, so they routinely intervened immediately by admitting asthmatic pneumonia patients straight to the ICU for aggressive, round-the-clock care ($T$). That intervention ($T$) is what saved their lives</p>
+<p><strong>Why Predictive ML Fails in a New Environment</strong>: If this predictive ML model is deployed in a new clinic or used to automate triage decisions, it misinterprets "having asthma" as a protective feature. The algorithm would advise doctors: "This asthmatic patient is low risk, send them home!". Removing the ICU intervention in the new environment would lead to catastrophic outcomes—a failure caused by treating a historical treatment artifact as a genuine prediction rule.</p>
+<p><strong>How Causal Inference Solves It (Invariant Mechanisms)</strong></p>
+<p>Instead of predicting outcome $Y$ directly from observed features $X$ (which merges baseline risk and past treatment choices together), causal inference models the underlying data-generating process using three distinct components: Baseline Features ($X$) $\rightarrow$ Treatment/Intervention ($T$) $\rightarrow$ Outcome ($Y$)</p>
+<p><strong>Modeling Interventions ($\text{do}(T)$)</strong>: Causal inference asks: "What would happen to an asthmatic patient IF they receive ICU treatment vs. IF they are sent home?". By explicitly accounting for treatment $T$, it untangles the disease severity from the doctor's intervention</p>
+<p><strong>Invariance Across Environments</strong>: The historical policy of which patients got sent to the ICU may change from hospital to hospital (a distribution shift in $P(T|X)$). However, the causal mechanism—that asthma impairs respiratory function and requires care—is an invariant property of human biology that remains true across every hospital and environment</p>
+<p><strong>Robustness</strong>: By identifying the true invariant causal mechanism rather than relying on shortcut correlations in a specific dataset, causal models remain robust when deployed in new institutions, under new clinical guidelines, or across changing environments</p>
+<p><a href="https://www.youtube.com/watch?v=gRkUhg9Wb-I">Source</a></p>
+<p><a href="./Why%20Causal%20Inference.html">$\leftarrow$</a> </p>
+<footer>
+  <a href="https://www.linkedin.com/in/premkumar-vemula-978ba216a/"> LinkedIn</a>
+  <a> | </a>
+  <a href="https://www.instagram.com/premssr_05/"> Instagram</a>
+</footer>
+</body>
+</html>

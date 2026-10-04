@@ -4,30 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>confounding</title>
-
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <style>
-    body {
-      background-color: lightgreen;
-      color: black;
-      text-align: left;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 24px;
-      box-sizing: border-box;
-    }
-
-    h1 {
-      color: white;
-    }
-
-    h1, h2, h3, h4, h5, h6 {   background-color: blue;
-    color: white;
-    padding: 12px;
-    }
+    body { background-color: lightgreen; color: black; text-align: left; max-width: 900px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+    ul { padding-left: 0; list-style-position: inside; }
+    h1, h2, h3, h4, h5, h6 { background-color: grey; color: white; padding: 12px; }
+    .home-link { display: inline-block; margin: 12px; font-size: 1.5rem; }
+    footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid grey; color: grey; text-align: center; }
+    footer a { color: inherit; }
   </style>
 </head>
-
 <body>
+  
 <h1><a href="../index.html">Premkumar Vemula</a></h1>
 <h2>Confounding</h2>
 <p>At its simplest, a confounder is an observed variable (Z) that causally influences both the treatment (X) and the outcome (Y)</p>
@@ -38,5 +34,10 @@
 <p>The backdoor criterion, introduced by Judea Pearl, is used to determine a set of variables Z that, when controlled for, allow for an unbiased estimate of the causal effect of a treatment X on an outcome Y from observational data</p>
 <p>More formally, a variable is a confounder if it lies on an open backdoor path between the treatment and the outcome. It acts as the central node of a "fork" on that backdoor path.</p>
 <h2>Examples</h2>
+<footer>
+  <a href="https://www.linkedin.com/in/premkumar-vemula-978ba216a/"> LinkedIn</a>
+  <a> | </a>
+  <a href="https://www.instagram.com/premssr_05/"> Instagram</a>
+</footer>
 </body>
 </html>

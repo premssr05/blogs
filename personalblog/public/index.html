@@ -4,33 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>index</title>
-
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <style>
-    body {
-  background-color: lightgreen;
-  color: black;
-  text-align: left;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 0 24px;
-  box-sizing: border-box;
-}
-
-    h1 {
-      color: white;
-    }
-
-    h1, h2, h3, h4, h5, h6 {   background-color: grey;
-    color: white;
-    padding: 12px;
-    }
+    body { background-color: lightgreen; color: black; text-align: left; max-width: 900px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+    ul { padding-left: 0; list-style-position: inside; }
+    h1, h2, h3, h4, h5, h6 { background-color: grey; color: white; padding: 12px; }
+    .home-link { display: inline-block; margin: 12px; font-size: 1.5rem; }
+    footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid grey; color: grey; text-align: center; }
+    footer a { color: inherit; }
   </style>
 </head>
-
 <body>
+  
 <h1><a href="about_me.html">Premkumar Vemula</a></h1>
 <h6>I am colorblind. If colors doesn't make sense, I am with you.</h6>
-<h2>Recent Articles</h2>
+<h2>Articles</h2>
 <ul>
 <li><a href="Causal%20Analysis/Why%20Causal%20Inference.html">Causal Inference</a><ul>
 <li><a href="Causal%20Analysis/confounding.html">Confounding</a></li>
@@ -44,5 +40,10 @@
 <ul>
 <li>Coming Up</li>
 </ul>
+<footer>
+  <a href="https://www.linkedin.com/in/premkumar-vemula-978ba216a/"> LinkedIn</a>
+  <a> | </a>
+  <a href="https://www.instagram.com/premssr_05/"> Instagram</a>
+</footer>
 </body>
 </html>

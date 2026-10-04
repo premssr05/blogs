@@ -1,7 +1,7 @@
 # [Premkumar Vemula](about_me.html)
 ###### I am colorblind. If colors doesn't make sense, I am with you.
 
-Recent Articles
+Articles
 --------------
 - [Causal Inference](Causal%20Analysis/Why%20Causal%20Inference.html)
     - [Confounding](Causal%20Analysis/confounding.html)

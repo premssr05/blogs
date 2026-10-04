@@ -4,49 +4,47 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Why Causal Inference</title>
-
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <style>
-    body {
-      background-color: lightgreen;
-      color: black;
-      text-align: left;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 24px;
-      box-sizing: border-box;
-    }
-
-    h1 {
-      color: white;
-    }
-
-    h1, h2, h3, h4, h5, h6 {   background-color: blue;
-    color: white;
-    padding: 12px;
-    }
+    body { background-color: lightgreen; color: black; text-align: left; max-width: 900px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+    ul { padding-left: 0; list-style-position: inside; }
+    h1, h2, h3, h4, h5, h6 { background-color: grey; color: white; padding: 12px; }
+    .home-link { display: inline-block; margin: 12px; font-size: 1.5rem; }
+    footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid grey; color: grey; text-align: center; }
+    footer a { color: inherit; }
   </style>
 </head>
-
 <body>
+  
 <h1><a href="../index.html">Premkumar Vemula</a></h1>
 <h2>Difference between Causal Inference vs Traditional Machine Learning</h2>
-<p>While traditional Machine Learning (ML) excels at pattern recognition and prediction, it fundamentally operates on statistical association ($P(Y|X)$), whereas Causal Inference focuses on interventions ($P(Y|\text{do}(T))$) and counterfactuals1more_horiz. Relying solely on traditional ML to make decisions or guide policy changes can lead to severe errors</p>
+<p>While traditional Machine Learning (ML) excels at pattern recognition and prediction, it fundamentally operates on statistical association $P(Y \mid X)$, whereas Causal Inference focuses on interventions $P(Y \mid \mathrm{do}(T))$ and counterfactuals. Relying solely on traditional ML to make decisions or guide policy changes can lead to severe errors.</p>
 <h3>1. Traditional ML Predicts Outcomes; Causal Inference Guides Actions</h3>
-<p>Observation vs. Intervention: Traditional ML answers "seeing" questions: Given patient attributes $X$, what is their predicted survival time $Y$?3. Causal inference uses the $do(\cdot)$ operator to answer "doing" questions: What will happen to $Y$ if we actively intervene to set treatment $T$?</p>
-<p>Risk Stratification vs. Actionable Decisions: Traditional ML is ideal for risk stratification—identifying which individuals or customers are high-risk
-. However, predicting who is at risk does not tell you how to intervene to alter that risk</p>
+<p>Observation vs. Intervention: Traditional ML answers "seeing" questions: Given patient attributes $X$, what is their predicted survival time $Y$? Causal inference uses the $\mathrm{do}(\cdot)$ operator to answer "doing" questions: What will happen to $Y$ if we actively intervene to set treatment $T$?</p>
+<p>Risk Stratification vs. Actionable Decisions: Traditional ML is ideal for risk stratification—identifying which individuals or customers are high-risk. However, predicting who is at risk does not tell you how to intervene to alter that risk.</p>
 <h3>2. The Dangers of Decision-Making with Pure Predictive ML</h3>
-<p>Feedback from Historical Interventions: Training data reflects past decisions
-. For example, if an ML model observes that "high-risk" patients in historical data lived a long time, it may be because doctors gave them aggressive treatment
-. When evaluating a new patient, the predictive model might forecast a long survival time and conclude that treatment is unnecessary—denying them the very care that caused long survival in the training data Misinterpreting predictive models as decision guides "could kill people"</p>
-<p>Low Predictive Error $\neq$ Correct Causal Effect: An ML model can achieve low prediction error (RMSE) on outcome $Y$ by relying heavily on baseline features $X$, while completely ignoring or misestimating the true effect of treatment $T$</p>
-<p>Unobserved Confounding: Predictive ML cannot detect or warn you about unobserved confounders—hidden variables that influence both treatment choice and outcome</p>
+<p>Feedback from Historical Interventions: Training data reflects past decisions. For example, if an ML model observes that "high-risk" patients in historical data lived a long time, it may be because doctors gave them aggressive treatment. When evaluating a new patient, the predictive model might forecast a long survival time and conclude that treatment is unnecessary—denying them the very care that caused long survival in the training data. Misinterpreting predictive models as decision guides "could kill people."</p>
+<p>Low Predictive Error $\neq$ Correct Causal Effect: An ML model can achieve low prediction error (RMSE) on outcome $Y$ by relying heavily on baseline features $X$, while completely ignoring or misestimating the true effect of treatment $T$.</p>
+<p>Unobserved Confounding: Predictive ML cannot detect or warn you about unobserved confounders—hidden variables that influence both treatment choice and outcome.</p>
 <h3>3. Robustness to Data Shift and Spurious Correlations</h3>
-<p>Traditional ML models exploit any statistical pattern in the data, making them vulnerable to spurious correlations that fail when deployed to a new institution or environment</p>
-<p>Causal mechanisms represent the underlying data-generating process, providing invariance and robustness when moving across different environments or distribution shifts</p>
+<p>Traditional ML models exploit any statistical pattern in the data, making them vulnerable to spurious correlations that fail when deployed to a new institution or environment.</p>
+<p>Causal mechanisms represent the underlying data-generating process, providing invariance and robustness when moving across different environments or distribution shifts. <a href="./The%20Asthma%20Paradox.html">Example</a></p>
 <h3>4. How They Work Together: Causal Machine Learning</h3>
-<p>Causal inference does not replace ML; rather, it provides the structural framework and assumptions (blocking backdoor paths, target trial emulation) so that machine learning algorithms can be used as high-dimensional function approximators</p>
-<p>High-Dimensional Adjustment: Traditional statistical causal methods break down when adjusting for thousands of features (e.g., text, imaging, EHRs)</p>
-<p>Causal ML Frameworks: Algorithms like Covariate Adjustment, Propensity Score Weighting, Double Machine Learning, and Causal Forests embed neural networks and random forests inside causal estimators to handle high-dimensional confounders without sacrificing valid statistical inference</p>
+<p>Causal inference does not replace ML; rather, it provides the structural framework and assumptions (blocking backdoor paths, target trial emulation) so that machine learning algorithms can be used as high-dimensional function approximators.</p>
+<p>High-Dimensional Adjustment: Traditional statistical causal methods break down when adjusting for thousands of features (e.g., text, imaging, EHRs).</p>
+<p>Causal ML Frameworks: Algorithms like Covariate Adjustment, Propensity Score Weighting, Double Machine Learning, and Causal Forests embed neural networks and random forests inside causal estimators to handle high-dimensional confounders without sacrificing valid statistical inference.</p>
+<footer>
+  <a href="https://www.linkedin.com/in/premkumar-vemula-978ba216a/"> LinkedIn</a>
+  <a> | </a>
+  <a href="https://www.instagram.com/premssr_05/"> Instagram</a>
+</footer>
 </body>
 </html>
