@@ -8,6 +8,7 @@ Articles
     - [Why not to adjust for everything? Paradoxes](Causal%20Analysis/Paradoxes.html)
     - [Standard DAGS and practical senarios](Causal%20Analysis/std_dags.html)
     - [Standard datasets for practice](Causal%20Analysis/std_dags.html)
+    - [Diagnosing hydraulic pump leakage with Bayesian networks](Causal%20Analysis/hydraulic-leakage.html)
     
 
 Projects
