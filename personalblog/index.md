@@ -22,3 +22,7 @@ Articles
 Projects
 --------
 - [Diagnosing hydraulic pump leakage with Bayesian networks](Causal%20Analysis/hydraulic-leakage.html)
+
+Fun Experiments
+---------------
+- [Bootstrapping the mean — explore sample size and standard error](fun%20experiments/index.html)
