@@ -31,7 +31,12 @@ aside{border-left:4px solid #008476;background:#e4f3ed;padding:14px}
 <label>Resamples B <output id="boots"></output><input type="range" id="reps" min="10" max="5000" step="10" value="1000"></label>
 <button id="draw">Draw new sample</button>
 </section>
-<article><small>BOOTSTRAP DISTRIBUTION</small>
+<div class="grid">
+<article><small>01 / POPULATION</small><h2>Individual observations</h2>
+<div id="population"></div><p id="description"></p></article>
+<article><small>02 / ONE RANDOM SAMPLE</small><h2>What we get to observe</h2>
+<div id="sample"></div><p id="summary"></p></article></div>
+<article><small>03 / BOOTSTRAP DISTRIBUTION</small>
 <h2>How do the mean and spread change with sample size?</h2>
 <p id="method"></p>
 <div class="stats" aria-live="polite">
@@ -41,7 +46,7 @@ aside{border-left:4px solid #008476;background:#e4f3ed;padding:14px}
 <div class="stats" style="margin:8px 0"><div style="color:#213867">━ Population μ <b id="mu"></b></div><div style="color:#932252">┄ Bootstrap mean <b id="observed"></b></div><div>Distance from μ <b id="gap"></b></div></div>
 <div id="means"></div>
 <p>Increase n to add observations. The dashed pink line averages all B bootstrap means. It tracks the original sample mean, which tends toward the fixed blue population mean as n grows. The gap can widen on individual steps.</p>
-<p id="summary"></p><p id="description"></p>
+
 <p>The orange curve is a normal reference centered on the sample mean with width σ/√n. The thin orange dashed lines mark one theoretical standard error on either side. The axis stays fixed at μ ± 2σ. End bins include values beyond the scale.</p>
 <p id="limit"></p></article>
 <aside><b>Try it</b> Set n to 25, then 100. The true standard error halves. Keep n fixed and raise B from 10 to 5,000. The estimate settles down, but your original sample still matters. Draw another sample to see why.</aside>
@@ -112,6 +117,9 @@ function refresh(){
   const sigma=sd(pool,0),se=sigma/Math.sqrt(n),m=avg(sample),est=sd(stats);
   const put=(id,value)=>el(id).textContent=value;
   put('count',n);put('boots',B);
+  const lo=Math.floor(Math.min(...pool)),hi=Math.ceil(Math.max(...pool));
+  histogram('population',pool,lo,hi,32,'#375979');
+  histogram('sample',sample,lo,hi,32,'#008476');
   put('description','20,000 simulated values · Mean '+fmt(avg(pool))+' · Population SD σ = '+fmt(sigma));
   put('summary',n+' independent draws with replacement · Mean '+fmt(m)+' · Sample SD s = '+fmt(sd(sample)));
   put('method','Pick '+n+' values from the sample with replacement. Some appear several times, others disappear. Record the mean. Repeat for a total of '+B+' means, then calculate their standard deviation.');
