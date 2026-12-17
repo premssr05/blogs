@@ -8,7 +8,7 @@ I train for endurance to declutter my thoughts.
 
 Data Scientist @ ExxonMobil
 
-![alt text](../../images/display_picture.jpg)
+![Premkumar Vemula](images/display_picture.jpg)
 
 I am deeply passionate about Data Science and Physical systems. May be because it combines my long standing love for Mathematics and Physics. I give credit to natures plan that I landed my job at Oil and Gas industry which perfectly lies at this intersection.
 
